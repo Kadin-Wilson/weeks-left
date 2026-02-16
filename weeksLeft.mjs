@@ -35,7 +35,7 @@ export function paintCanvas(
       future: "#486b7f",
       ...style.color,
     },
-    padding: style.padding ?? 3,
+    padding: style.padding ?? 5,
     border: style.border ?? 2,
   };
 
@@ -70,19 +70,29 @@ export function paintCanvas(
   let x = style.padding;
   let y = style.padding;
 
-  while (totalBoxes - drawnBoxes > remainingBoxes) {
-    ctx.fillStyle = style.color.border;
-    ctx.fillRect(x, y, boxSize, boxSize);
-    ctx.fillStyle = style.color.past;
-    ctx.fillRect(x, y, boxSize - style.border, boxSize - style.border);
+  const draw = (count, fill) => {
+    for (let i = 0; i < count; i++) {
+      ctx.fillStyle = style.color.border;
+      ctx.fillRect(x, y, boxSize, boxSize);
+      ctx.fillStyle = fill;
+      ctx.fillRect(
+        x + style.border,
+        y + style.border,
+        boxSize - style.border * 2,
+        boxSize - style.border * 2,
+      );
 
-    drawnBoxes++;
-
-    if (drawnBoxes % cols == 0) {
-      x = style.padding;
-      y += boxSize + style.padding;
-    } else {
-      x += boxSize + style.padding;
+      drawnBoxes++;
+      if (drawnBoxes % cols == 0) {
+        x = style.padding;
+        y += boxSize + style.padding;
+      } else {
+        x += boxSize + style.padding;
+      }
     }
-  }
+  };
+
+  draw(totalBoxes - remainingBoxes, style.color.past);
+  draw(1, style.color.present);
+  draw(remainingBoxes - 1, style.color.future);
 }
