@@ -40,6 +40,8 @@ export function paintCanvas(
     border: style.border ?? 2,
   };
 
+  console.info(birthdate, lifespan);
+
   const width = cvs.width;
   const height = cvs.height;
 
@@ -99,4 +101,62 @@ export function paintCanvas(
   draw(totalBoxes - remainingBoxes, style.color.past);
   draw(1, style.color.present);
   draw(remainingBoxes - 1, style.color.future);
+}
+
+export function formToCanvas() {
+  const form = document.createElement('form');
+  form.name = 'weeksleft'
+
+  const inputs = [
+    {
+      name: 'birthdate',
+      label: 'When were you born?',
+      type: 'date',
+    },
+    {
+      name: 'lifespan',
+      label: 'How long will you live?',
+      type: 'number',
+      value: AVERAGE_LIFESPAN,
+    },
+    {
+      name: 'submit',
+      label: 'Whats left?',
+      type: 'submit',
+      value: 'Lets see!',
+    },
+  ]
+
+  form.append(...inputs.map((i) => {
+    const input = document.createElement('input');
+    input.type = i.type
+    input.name = i.name
+    if (i.value !== undefined && i.value !== null) {
+      input.value = i.value;
+    }
+
+    const label = document.createElement('label');
+    label.htmlFor = i.name;
+    label.textContent = i.label;
+
+    const set = document.createElement('fieldset');
+    set.append(label, input);
+
+    return set;
+  }))
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const cvs = document.createElement('canvas');
+    cvs.width = 1920;
+    cvs.height = 1080;
+
+    const data = new FormData(form);
+
+    paintCanvas(cvs, new Date(data.get('birthdate')), +data.get('lifespan'));
+    form.replaceWith(cvs);
+  })
+
+  return form;
 }
