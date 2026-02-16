@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weeks Left</title>
+    <style>
+        html, body, canvas {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="cvs" width="1920" height="1080"></canvas>
+    <script type="module">
+        import * as weeksLeft from "./weeksLeft.mjs"
+        let cvs = document.querySelector('#cvs');
+        weeksLeft.paintCanvas(cvs, new Date(2000, 9, 8));
+    </script>
+</body>
+</html>

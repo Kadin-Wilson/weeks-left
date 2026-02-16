@@ -1,0 +1,88 @@
+const AVERAGE_LIFESPAN = 79
+
+function totalWeeks(birthdate = new Date(), lifespan = AVERAGE_LIFESPAN) {
+  const death = new Date(birthdate);
+  death.setFullYear(death.getFullYear() + lifespan)
+
+  return Math.floor((death - birthdate) / (7 * 24 * 60 * 60 * 1000));
+}
+
+function remainingWeeks(birthdate = new Date(), lifespan = AVERAGE_LIFESPAN) {
+  const death = new Date(birthdate);
+  death.setFullYear(death.getFullYear() + lifespan)
+
+  const now = new Date();
+
+  return Math.floor((death - now) / (7 * 24 * 60 * 60 * 1000));
+}
+
+export function paintCanvas(
+  cvs,
+  birthdate = new Date(),
+  lifespan = AVERAGE_LIFESPAN,
+  style = {},
+) {
+  if (cvs === null || cvs === undefined) {
+    throw Error("Failed to provide a canvas");
+  }
+
+  style = {
+    color: {
+      background: "#392b35",
+      border: "#d1bfb0",
+      past: "#bb474f",
+      present: "#7a9c96",
+      future: "#486b7f",
+      ...style.color,
+    },
+    padding: style.padding ?? 3,
+    border: style.border ?? 2,
+  };
+
+  const width = cvs.width;
+  const height = cvs.height;
+
+  const totalBoxes = totalWeeks(birthdate, lifespan);
+  const remainingBoxes = remainingWeeks(birthdate, lifespan);
+
+  const fits = (size) => {
+    let cols = Math.floor((width - style.padding) / (size + style.padding));
+    let rows = Math.floor((height - style.padding) / (size + style.padding));
+    return cols * rows;
+  };
+
+  let boxSize = 0;
+  while (fits(boxSize + 1) >= totalBoxes) {
+    boxSize++;
+  }
+  if (boxSize < 1) {
+    throw Error("Could not fit all weeks on canvas");
+  }
+
+  const cols = Math.floor((width - style.padding) / (boxSize + style.padding));
+
+  const ctx = cvs.getContext("2d");
+
+  ctx.fillStyle = style.color.background;
+  ctx.fillRect(0, 0, width, height);
+
+  let drawnBoxes = 0;
+  let x = style.padding;
+  let y = style.padding;
+
+  while (totalBoxes - drawnBoxes > remainingBoxes) {
+    ctx.fillStyle = style.color.border;
+    ctx.fillRect(x, y, boxSize, boxSize);
+    ctx.fillStyle = style.color.past;
+    ctx.fillRect(x, y, boxSize - style.border, boxSize - style.border);
+
+    drawnBoxes++;
+
+    if (drawnBoxes % cols == 0) {
+      x = style.padding;
+      y += boxSize + style.padding;
+    } else {
+      x += boxSize + style.padding;
+    }
+  }
+}
