@@ -35,6 +35,7 @@ export function paintCanvas(
       future: "#486b7f",
       ...style.color,
     },
+    margin: style.margin ?? 20,
     padding: style.padding ?? 5,
     border: style.border ?? 2,
   };
@@ -46,8 +47,8 @@ export function paintCanvas(
   const remainingBoxes = remainingWeeks(birthdate, lifespan);
 
   const fits = (size) => {
-    let cols = Math.floor((width - style.padding) / (size + style.padding));
-    let rows = Math.floor((height - style.padding) / (size + style.padding));
+    let cols = Math.floor((width - style.margin * 2) / (size + style.padding));
+    let rows = Math.floor((height - style.margin * 2) / (size + style.padding));
     return cols * rows;
   };
 
@@ -59,7 +60,10 @@ export function paintCanvas(
     throw Error("Could not fit all weeks on canvas");
   }
 
-  const cols = Math.floor((width - style.padding) / (boxSize + style.padding));
+  const cols = Math.floor((width - style.margin * 2) / (boxSize + style.padding));
+  const rows = Math.ceil(totalBoxes / cols);
+  const widthMargin = Math.floor((width - cols * (boxSize + style.padding)) / 2);
+  const heightMargin = Math.floor((height - rows * (boxSize + style.padding)) / 2);
 
   const ctx = cvs.getContext("2d");
 
@@ -67,8 +71,8 @@ export function paintCanvas(
   ctx.fillRect(0, 0, width, height);
 
   let drawnBoxes = 0;
-  let x = style.padding;
-  let y = style.padding;
+  let x = widthMargin;
+  let y = heightMargin;
 
   const draw = (count, fill) => {
     for (let i = 0; i < count; i++) {
@@ -84,7 +88,7 @@ export function paintCanvas(
 
       drawnBoxes++;
       if (drawnBoxes % cols == 0) {
-        x = style.padding;
+        x = widthMargin;
         y += boxSize + style.padding;
       } else {
         x += boxSize + style.padding;
