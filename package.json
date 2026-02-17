@@ -1,0 +1,18 @@
+{
+  "name": "weeks-left",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/Kadin-Wilson/weeks-left#readme",
+  "bugs": {
+    "url": "https://github.com/Kadin-Wilson/weeks-left/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kadin-Wilson/weeks-left.git"
+  },
+  "license": "ISC",
+  "author": "Kadin Wilson",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {}
+}

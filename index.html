@@ -3,40 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Weeks Left</title>
-    <style>
-        html, body, canvas {
-            margin: 0;
-            padding: 0;
-            height: 100vh;
-            width: 100vw;
-        }
-        body {
-            background-color: #392b35;
-            color: #d1bfb0;
-            font-size: 4vw;
-        }
-        form {
-            margin: 5%;
-        }
-        fieldset {
-            border: none;
-        }
-        input {
-            background-color: #486b7f;
-            color: #d1bfb0;
-            border: 1px solid #d1bfb0;
-            font-size: 4vw;
-            width: 100%;
-        }
-        input[type=submit]:hover {
-            background-color: #7a9c96;
-        }
-    </style>
+    <link rel="stylesheet" type="text/css" href="index.css">
+    <script defer type="module" src="main.mjs"></script>
 </head>
 <body>
-    <script type="module">
-        import * as weeksLeft from "./weeksLeft.mjs"
-        document.body.append(weeksLeft.formToCanvas());
-    </script>
 </body>
 </html>
